@@ -1,5 +1,37 @@
 # BirdNET-Go
 
+## What We Cannot Say
+
+- `certifies_zero_unknowns: false`.
+- **Unmodified, stale fork of upstream `tphakala/birdnet-go`:** `Atlas3DSS/birdnet-go` was forked from `tphakala/birdnet-go` on 2026-09-10 at upstream commit `266f33786108836da8af7cc9cdf6d689d5994a57` (authored 2026-09-09 by Tomi P. Hakala) and is **898 commits behind** `tphakala/birdnet-go:main` (`0df23bf206609ce264e41a2ede191b7d830cbeff` as of 2026-12-09). Apart from this Atlas Epistemic Header in `README.md`, this fork carries **0 custom code, model, build, or configuration changes** relative to `266f33786108836da8af7cc9cdf6d689d5994a57`. None of the software, models, assets, or upstream documentation in this repository are Atlas original work.
+- **No Atlas verification, build, or reproduction:** Atlas has executed **0 GitHub Actions runs**, published **0 releases**, and performed no build, test suite execution (`go test`, `frontend` Vitest/Playwright, `cmd/benchmark`, `cmd/perch-benchmark`), hardware test, or security audit on this fork. All upstream feature, accuracy, latency, 24/7 uptime, and Raspberry Pi 4 / Linux / Windows / macOS compatibility statements below are unverified by Atlas.
+- **No post-2026-09-09 security or bug fixes:** Upstream `SECURITY.md` states that only the latest release receives security fixes. This fork snapshot omits all 898 upstream commits merged between 2026-09-09 and 2026-12-09.
+- **Hardware, runtime, and network boundaries:** This README does not bound CPU/RAM/thermal ceilings on Raspberry Pi or single-board computers, ultrasonic microphone requirements (up to 256 kHz for BattyBirdNET), or classifier false-positive/false-negative rates across acoustic environments. Although the upstream summary writes "Local-only by default", `PRIVACY.md` documents default read-only external network calls to YR.no (weather) and Wikimedia Commons / AviCommons (bird images).
+- **Upstream pointers remain active:** The preserved `install.sh` snippet, release links, badges, wiki links, and `git clone` URL below point to `tphakala/birdnet-go`, not `Atlas3DSS/birdnet-go`.
+
+## What We Can Falsify
+
+| Statement | Binary Kill Condition | Status |
+|---|---|---|
+| All non-`README.md` files on `Atlas3DSS/birdnet-go:main` match upstream `tphakala/birdnet-go` commit `266f33786108836da8af7cc9cdf6d689d5994a57` with 0 fork releases and 0 fork CI runs. | `git diff 266f33786108836da8af7cc9cdf6d689d5994a57..HEAD -- ':!README.md'` is non-empty, or `Atlas3DSS/birdnet-go` publishes a release or runs a workflow. | **not yet falsified** (checked 2026-12-09: `ahead_by: 0`, `behind_by: 898`, 0 releases, 0 Actions runs) |
+| Commit `266f33786108836da8af7cc9cdf6d689d5994a57` embeds BirdNET v2.4 model files in `internal/classifier/data/` and at least 40 species label files in `internal/classifier/data/labels/V2.4/`. | `internal/classifier/data/BirdNET_GLOBAL_6K_V2.4_Model_FP32.tflite` is missing or `internal/classifier/data/labels/V2.4/` contains fewer than 40 files. | **not yet falsified** (checked 2026-12-09: TFLite/ONNX v2.4 files present; 42 label files in `labels/V2.4/`) |
+| Upstream README L173 comment (`task setup-dev # installs Go 1.25...`) matches the Go version installed by `Taskfile.yml` at `266f33786108836da8af7cc9cdf6d689d5994a57`. | `go.mod` specifies a Go version other than `1.25.x` while `Taskfile.yml` derives `GO_VERSION` from `go.mod`. | **falsified** (`go.mod` declares `go 1.27.0` and `Taskfile.yml` parses `GO_VERSION` from `go.mod`) |
+| Upstream README L58 and L108 ("15 UI languages") match the frontend locale table at `266f33786108836da8af7cc9cdf6d689d5994a57`. | `frontend/src/lib/i18n/config.ts` exports a `LOCALES` count other than 15. | **falsified** (`config.ts` exports 16 `LOCALES`, adding `nb` / Norsk bokmål, matching 16 `.json.gz` files in `internal/speciesdict/data/`) |
+| Upstream README L59 ("Local-only by default") implies zero default outbound network calls. | `PRIVACY.md` or default runtime code documents or performs outbound requests under default configuration. | **falsified** (`PRIVACY.md` documents default read-only calls to YR.no and Wikimedia Commons / AviCommons; `SENTRY_DSN` defaults to empty in `Taskfile.yml`) |
+| Commit `266f33786108836da8af7cc9cdf6d689d5994a57` builds via `task`, passes `go test ./...` and `frontend` Vitest/Playwright suites, and classifies bundled fixtures (`soundscape.wav`, `tawnyowl.wav`) across target platforms. | Any build, test command in `Taskfile.yml` / `frontend/package.json`, or platform audio run exits non-zero or fails classification on bundled fixtures. | **untested** (0 Atlas builds, test runs, or hardware runs executed on this fork) |
+
+## What We Cannot Falsify
+
+The following are chosen human commitments, governance decisions, and licensing boundaries; they carry zero weight inside empirical or formal verdicts:
+
+- **Fork retention and documentation scope:** Retaining a historical mirror of `tphakala/birdnet-go` at commit `266f33786108836da8af7cc9cdf6d689d5994a57` and prepending this Atlas Epistemic Header while preserving the upstream README verbatim below.
+- **License commitment:** Upstream licensing under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** (`LICENSE`), non-commercial restriction on embedded eBird/Clements taxonomy data (eBird API Terms of Use), and upstream contributor terms (`CONTRIBUTING.md`).
+- **Upstream product and privacy priorities:** Upstream choices favoring local-first self-hosted wildlife monitoring, volunteer-maintained hobby-project support limits (`PRIVACY.md`, `SECURITY.md`), opt-in telemetry policy, and upstream community channels (GitHub, Discord) operated by `tphakala/birdnet-go`.
+
+---
+
+> **Upstream README verbatim (`tphakala/birdnet-go` @ `266f33786108836da8af7cc9cdf6d689d5994a57`):** Everything below this line is the unmodified upstream documentation authored by Tomi P. Hakala and `tphakala/birdnet-go` contributors, preserved verbatim for attribution and reference.
+
 <p align="center">
   <img src="doc/BirdNET-Go-logo.webp" />
 </p>
